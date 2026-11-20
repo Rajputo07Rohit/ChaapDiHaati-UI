@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+@import './styles/animations.css';
+
+/* ------------------------------------------------------------------
+ * "Tandoor Glow" design tokens — Tailwind v4 generates utilities from
+ * these (bg-orange-500, font-display, rounded-card, shadow-warm…).
+ *
+ * Direction: warm orange → turmeric-yellow flame gradients, soft
+ * glowing shadows, cream backgrounds and espresso-brown text.
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Ink — warm espresso brown for text and dark sections */
+  --color-ink-950: #1c0e06;
+  --color-ink-900: #2a160b;
+  --color-ink-800: #3a2214;
+  --color-ink-700: #4d3122;
+  --color-ink-600: #644638;
+  --color-ink-400: #8a6f5f;
+  --color-ink-300: #b29a89;
+
+  /* Orange — primary brand colour */
+  --color-orange-50: #fff4e8;
+  --color-orange-100: #ffe4c8;
+  --color-orange-200: #ffc995;
+  --color-orange-400: #ff8a3d;
+  --color-orange-500: #f26b1d;
+  --color-orange-600: #db550c;
+  --color-orange-700: #b3420a;
+  --color-orange-800: #86320a;
+
+  /* Yellow — turmeric/haldi accent */
+  --color-yellow-100: #fff6d1;
+  --color-yellow-200: #ffea99;
+  --color-yellow-300: #ffdb5c;
+  --color-yellow-400: #fcc730;
+  --color-yellow-500: #f2b01e;
+  --color-yellow-600: #c98a0c;
+
+  /* Cream — page backgrounds */
+  --color-cream-50: #fffbf5;
+  --color-cream-100: #fff4e4;
+  --color-cream-200: #fbe6c8;
+  --color-cream-300: #f1d3a8;
+
+  --color-leaf-600: #2f7d32;
+
+  /* Typography — Plus Jakarta Sans for display, Inter for text */
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-card: 1.75rem;
+  --radius-pill: 999px;
+
+  /* Shadows — warm, orange-tinted glows */
+  --shadow-soft: 0 1px 2px rgb(42 22 11 / 0.05), 0 10px 28px -14px rgb(42 22 11 / 0.22);
+  --shadow-warm: 0 2px 6px rgb(242 107 29 / 0.08), 0 18px 40px -18px rgb(242 107 29 / 0.45);
+  --shadow-warm-lg: 0 4px 10px rgb(242 107 29 / 0.12), 0 30px 60px -22px rgb(242 107 29 / 0.6);
+  --shadow-lift: 0 2px 4px rgb(42 22 11 / 0.08), 0 24px 48px -20px rgb(42 22 11 / 0.4);
+  --shadow-glow: 0 0 0 1px rgb(252 199 48 / 0.35), 0 26px 70px -20px rgb(242 107 29 / 0.7);
+
+  /* Container widths */
+  --container-site: 78rem;
+  --container-prose: 44rem;
+
+  /* Breakpoints (Tailwind defaults + an extra-small step at 375px) */
+  --breakpoint-xs: 23.4375rem;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-cream-100 font-sans text-ink-900 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-extrabold text-balance;
+    letter-spacing: -0.03em;
+  }
+
+  .font-display {
+    letter-spacing: -0.01em;
+  }
+
+  h1 em,
+  h2 em,
+  h3 em {
+    font-style: normal;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-yellow-300 text-ink-900;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-orange-500;
+  }
+
+  img {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  /* Small pill label above section headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-pill bg-orange-100 py-1 pr-3.5 pl-2 text-xs font-extrabold tracking-[0.14em] text-orange-800 uppercase;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply size-2 rounded-full bg-gradient-to-br from-orange-500 to-yellow-400 shadow-[0_0_0_3px_rgb(242_107_29/0.18)];
+  }
+
+  .eyebrow-light {
+    @apply bg-white/10 text-yellow-300;
+  }
+
+  /* Soft white card that lifts and glows on hover */
+  .card-warm {
+    @apply rounded-card bg-white shadow-warm ring-1 ring-orange-100 transition duration-300 ease-out-soft;
+  }
+
+  .card-warm-hover {
+    @apply hover:-translate-y-1.5 hover:shadow-warm-lg hover:ring-orange-200;
+  }
+
+  /* Text with the brand's flame gradient */
+  .text-flame {
+    @apply bg-gradient-to-r from-orange-500 via-orange-400 to-yellow-400 bg-clip-text text-transparent;
+  }
+
+  /* Legal / long-form text */
+  .prose-legal {
+    @apply max-w-prose space-y-4 text-[0.975rem] leading-relaxed text-ink-700;
+  }
+
+  .prose-legal h2 {
+    @apply pt-6 text-2xl text-ink-900;
+  }
+
+  .prose-legal ul {
+    @apply list-disc space-y-2 pl-5 marker:text-orange-500;
+  }
+
+  .prose-legal a {
+    @apply font-bold text-orange-700 underline decoration-orange-200 decoration-2 underline-offset-4 hover:decoration-orange-500;
+  }
+}
+
+/* Flame gradient fill */
+@utility bg-flame {
+  background-image: linear-gradient(120deg, #ff8a3d 0%, #f26b1d 40%, #fcb32f 100%);
+}
+
+/* Subtle spice-dot texture for dark and coloured sections */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
