@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { NavLink } from 'react-router';
@@ -36,10 +37,13 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
     };
   }, [open, onClose]);
 
-  return (
+  // Portal to <body>: the sticky header uses backdrop-filter, which would
+  // otherwise become the containing block for this fixed overlay and clip
+  // it to the header's height.
+  return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 h-dvh lg:hidden">
           <motion.div
             className="absolute inset-0 bg-ink-950/60 backdrop-blur-sm"
             initial={{ opacity: 0 }}
@@ -119,6 +123,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
