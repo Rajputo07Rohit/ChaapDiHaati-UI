@@ -85,6 +85,91 @@
   }
 }
 
+/* ---------- Dubai launch highlight ---------- */
+
+/* A bright band that sweeps across gradient-clipped text. */
+@keyframes shimmer-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.text-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    var(--shimmer-base, #ffdb5c) 35%,
+    #fffbf5 50%,
+    var(--shimmer-base, #ffdb5c) 65%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 3.2s linear infinite;
+}
+
+/* Rotating conic glow behind a card to make an animated gradient border. */
+.animate-border-spin {
+  animation: slow-spin 6s linear infinite;
+}
+
+/* Marching dashes along the flight route. */
+@keyframes dash-march {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-dash-march {
+  animation: dash-march 1.2s linear infinite;
+}
+
+/* Plane flying Ranchi → Dubai along the same arc as the SVG route. */
+@keyframes fly-route {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+.flight-plane {
+  offset-path: path('M24 92 Q140 -18 256 92');
+  offset-rotate: auto;
+  animation: fly-route 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer,
+  .animate-border-spin,
+  .animate-dash-march {
+    animation: none;
+  }
+
+  .text-shimmer {
+    color: var(--shimmer-base, #ffdb5c);
+    background: none;
+  }
+
+  /* Park the plane at the top of the arc instead of flying it. */
+  .flight-plane {
+    animation: none;
+    offset-distance: 50%;
+  }
+}
+
 @keyframes dialog-in {
   from {
     opacity: 0;

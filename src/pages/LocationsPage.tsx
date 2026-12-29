@@ -4,6 +4,7 @@ import { Container } from '@/components/common/Container';
 import { PageHero } from '@/components/common/PageHero';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { OrderingSection } from '@/components/home/OrderingSection';
+import { DubaiLaunchCard } from '@/components/locations/DubaiLaunchCard';
 import { MapEmbed } from '@/components/locations/MapEmbed';
 import { OutletCard } from '@/components/locations/OutletCard';
 import { StatesList } from '@/components/locations/StatesList';
@@ -15,8 +16,8 @@ export default function LocationsPage() {
   return (
     <>
       <Seo
-        title="Locations — Morabadi, Ranchi & Across India"
-        description="Visit Desi Chaap Di Hatti's main branch near the Football Stadium, Morabadi, Ranchi. Franchise outlets are live across Jharkhand, Bihar, Chhattisgarh, UP, Delhi-NCR, Maharashtra and West Bengal."
+        title="Locations — Morabadi, Ranchi, Across India & Dubai"
+        description="Visit Desi Chaap Di Hatti's main branch near the Football Stadium, Morabadi, Ranchi. Franchise outlets are live across Jharkhand, Bihar, Chhattisgarh, UP, Delhi-NCR, Maharashtra and West Bengal — and now open in Dubai, UAE."
         path="/locations"
       />
       <PageHero
@@ -35,6 +36,7 @@ export default function LocationsPage() {
             <OutletCard outlet={flagshipOutlet} />
             <MapEmbed outlet={flagshipOutlet} />
           </div>
+          <DubaiLaunchCard withAnchor className="mt-10" />
         </Container>
       </section>
 

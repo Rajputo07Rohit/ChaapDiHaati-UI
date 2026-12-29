@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { Container } from '@/components/common/Container';
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { DubaiLaunchCard } from '@/components/locations/DubaiLaunchCard';
 import { OutletCard } from '@/components/locations/OutletCard';
 import { StatesList } from '@/components/locations/StatesList';
 import { flagshipOutlet } from '@/data/locations';
@@ -19,7 +20,7 @@ export function LocationsSection() {
             tone="light"
             eyebrow="Find us"
             title="Visit the hatti where it all began"
-            description="Our flagship sits right by the football stadium in Morabadi. Franchise outlets now serve guests across India."
+            description="Our flagship sits right by the football stadium in Morabadi. Franchise outlets now serve guests across India — and now in Dubai too."
           />
           <div className="mt-8">
             <p className="mb-4 text-xs font-bold tracking-[0.2em] text-cream-200/60 uppercase">
@@ -36,6 +37,7 @@ export function LocationsSection() {
           </Link>
         </div>
         <OutletCard outlet={flagshipOutlet} tone="dark" />
+        <DubaiLaunchCard className="lg:col-span-2" />
       </Container>
     </section>
   );

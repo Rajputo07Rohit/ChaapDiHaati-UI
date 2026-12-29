@@ -6,8 +6,16 @@ import { Container } from '@/components/common/Container';
 import { CountUp } from '@/components/common/CountUp';
 import { StarRating } from '@/components/common/StarRating';
 import { featuredDishes } from '@/data/menu';
+import { testimonials } from '@/data/testimonials';
 import { SITE } from '@/utils/constants';
 import { cn } from '@/utils/cn';
+
+/** "Manisha Sinha" → "Manisha S." */
+const shortName = (name: string) => {
+  const [first, ...rest] = name.split(' ');
+  const last = rest.at(-1);
+  return last ? `${first} ${last[0]}.` : first;
+};
 
 const STATS = [
   { value: SITE.stats.outlets, label: 'Outlets' },
@@ -28,6 +36,9 @@ export function HeroSection() {
   const [paused, setPaused] = useState(false);
   const reduceMotion = useReducedMotion();
   const dish = featuredDishes[active];
+  // The review card changes with the dish and alternates sides: right, left, right…
+  const review = testimonials[active % testimonials.length];
+  const reviewOnLeft = active % 2 === 1;
 
   // Auto-rotate the featured plate until the visitor interacts with it.
   useEffect(() => {
@@ -146,34 +157,50 @@ export function HeroSection() {
               <span className="text-sm leading-tight font-bold text-ink-900">100% Vegetarian</span>
             </div>
 
-            {/* dish name tag */}
+            {/* review — rotates with the dish and swaps sides, sliding in from its edge */}
+            <AnimatePresence mode="wait">
+              <motion.figure
+                key={review.id}
+                initial={{ opacity: 0, x: reviewOnLeft ? -40 : 40, scale: 0.92 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.95, transition: { duration: 0.2 } }}
+                transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                className={cn(
+                  'absolute bottom-[22%] hidden w-56 rounded-2xl bg-white p-3.5 shadow-warm-lg ring-1 ring-orange-100 sm:block',
+                  reviewOnLeft ? '-left-2 lg:-left-6' : '-right-2 lg:-right-6',
+                )}
+              >
+                <StarRating rating={review.rating} />
+                <blockquote className="mt-1.5 text-sm leading-snug font-semibold">
+                  “{review.highlight}!”
+                </blockquote>
+                <figcaption className="mt-1 text-xs text-ink-600">
+                  {shortName(review.author)} · {review.source}
+                </figcaption>
+              </motion.figure>
+            </AnimatePresence>
+          </div>
+
+          {/* dish name — below the plate so it never covers the photo; fixed height stops the layout jumping between names */}
+          <div aria-live="polite" className="mt-5 flex h-11 items-center justify-center">
             <AnimatePresence mode="wait">
               <motion.p
                 key={dish.title}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="absolute bottom-[10%] left-1/2 -translate-x-1/2 rounded-pill bg-ink-900 px-5 py-2 font-display text-lg font-bold whitespace-nowrap text-cream-50 shadow-lift"
+                className="rounded-pill bg-ink-900 px-5 py-2 font-display text-lg font-bold whitespace-nowrap text-cream-50 shadow-lift"
               >
                 {dish.title}
               </motion.p>
             </AnimatePresence>
-
-            {/* review */}
-            <figure className="absolute -right-2 bottom-[22%] hidden w-56 rounded-2xl bg-white p-3.5 shadow-warm-lg ring-1 ring-orange-100 sm:block lg:-right-6">
-              <StarRating rating={5} />
-              <blockquote className="mt-1.5 text-sm leading-snug font-semibold">
-                “Best chaap I tried in Ranchi!”
-              </blockquote>
-              <figcaption className="mt-1 text-xs text-ink-600">Manisha S. · Google</figcaption>
-            </figure>
           </div>
 
           {/* switcher */}
           <div
             role="group"
             aria-label="Choose a signature dish"
-            className="mt-6 flex justify-center gap-2.5 sm:gap-3"
+            className="mt-4 flex justify-center gap-2.5 sm:gap-3"
           >
             {featuredDishes.map((item, index) => (
               <button

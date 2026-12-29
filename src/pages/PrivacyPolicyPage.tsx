@@ -66,9 +66,13 @@ export default function PrivacyPolicyPage() {
             receive your IP address.
           </li>
           <li>
-            <strong>Google Maps</strong> and <strong>YouTube</strong> — maps and videos load only
-            after you press the map or play button (video preview images are fetched from YouTube’s
-            image servers). Once a map or video is loaded, Google may set cookies.
+            <strong>Google Maps</strong> — the map on our Locations and Contact pages is loaded from
+            Google when you scroll to it, so Google receives your IP address and may set cookies.
+          </li>
+          <li>
+            <strong>YouTube</strong> — videos load only after you press the play button (preview
+            images are fetched from YouTube’s image servers). Once a video is loaded, Google may set
+            cookies.
           </li>
           <li>
             <strong>Zomato, Swiggy, Toing, WhatsApp and Instagram</strong> — links to these services

@@ -25,6 +25,17 @@ export const outlets: Outlet[] = [
 
 export const flagshipOutlet = outlets[0];
 
+/**
+ * First international outlet. No verified street address yet, so guests are
+ * pointed to WhatsApp for directions — add the address here once confirmed.
+ */
+export const dubaiLaunch = {
+  city: 'Dubai',
+  country: 'UAE',
+  label: 'Dubai, UAE',
+  anchor: 'dubai',
+} as const;
+
 /** States where franchise outlets are live, as published by the brand. */
 export const liveStates = [
   'Jharkhand',
